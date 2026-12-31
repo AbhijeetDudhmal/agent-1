@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>OmniAI</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- KaTeX CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-icon">
+              <i data-lucide="orbit"></i>
+            </div>
+
+            <div class="brand-name">Omni<span>AI</span></div>
+          </div>
+
+          <button class="icon-button sidebar-close" id="closeSidebar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <button class="new-chat-button" id="newChat">
+          <i data-lucide="plus"></i>
+
+          <span>New Chat</span>
+
+          <span class="shortcut">Ctrl + K</span>
+        </button>
+
+        <div class="sidebar-navigation">
+          <p class="section-label">WORKSPACE</p>
+
+          <a href="#" class="nav-item active" data-page="chat">
+            <i data-lucide="message-square"></i>
+            <span>AI Assistant</span>
+          </a>
+
+          <a href="#" class="nav-item" data-page="agents">
+            <i data-lucide="bot"></i>
+            <span>AI Agents</span>
+          </a>
+
+          <a href="#" class="nav-item" data-page="documents">
+            <i data-lucide="files"></i>
+            <span>My Documents</span>
+          </a>
+
+          <a href="#" class="nav-item" data-page="research">
+            <i data-lucide="globe"></i>
+            <span>Research</span>
+          </a>
+
+          <p class="section-label history-label">RECENT CHATS</p>
+
+          <div class="history-list" id="historyList">
+            <p class="empty-history">No conversations yet</p>
+          </div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="upgrade-card">
+            <div class="upgrade-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+
+            <h4>Your AI Workspace</h4>
+
+            <p>One intelligent assistant for everything.</p>
+          </div>
+
+          <a href="#" class="nav-item" data-page="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+
+          <div class="user-profile">
+            <div class="user-avatar">A</div>
+
+            <div class="user-details">
+              <h4>Abhijeet</h4>
+              <p>Personal Workspace</p>
+            </div>
+
+            <button class="icon-button">
+              <i data-lucide="more-horizontal"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button menu-button" id="menuButton">
+              <i data-lucide="menu"></i>
+            </button>
+
+            <div class="breadcrumb">
+              <span>Workspace</span>
+              <i data-lucide="chevron-right"></i>
+              <strong id="pageTitle">AI Assistant</strong>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="model-selector">
+              <span class="status-dot"></span>
+
+              <span>Gemini AI</span>
+
+              <i data-lucide="chevron-down"></i>
+            </div>
+
+            <button class="icon-button" title="Notifications">
+              <i data-lucide="bell"></i>
+            </button>
+
+            <div class="top-avatar">A</div>
+          </div>
+        </header>
+
+        <section class="chat-area" id="chatArea">
+          <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-badge">
+              <i data-lucide="sparkles"></i>
+
+              <span>YOUR INTELLIGENT AI WORKSPACE</span>
+            </div>
+
+            <h1>
+              Intelligence for<br />
+              <span>Everything.</span>
+            </h1>
+
+            <p class="welcome-description">
+              Your personal AI assistant for learning, creating, researching,
+              coding, and solving problems.
+            </p>
+
+            <div class="agent-grid">
+              <div
+                class="agent-card"
+                data-prompt="Help me solve mathematical problems step by step."
+              >
+                <div class="agent-icon purple">
+                  <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <h3>Study Assistant</h3>
+
+                <p>Learn mathematics, science and academic subjects.</p>
+
+                <span class="card-arrow">
+                  <i data-lucide="arrow-up-right"></i>
+                </span>
+              </div>
+
+              <div
+                class="agent-card"
+                data-prompt="Help me write, debug and understand programming code."
+              >
+                <div class="agent-icon blue">
+                  <i data-lucide="code-2"></i>
+                </div>
+
+                <h3>Coding Assistant</h3>
+
+                <p>Write code, debug errors and build projects.</p>
+
+                <span class="card-arrow">
+                  <i data-lucide="arrow-up-right"></i>
+                </span>
+              </div>
+
+              <div
+                class="agent-card"
+                data-prompt="Research artificial intelligence and explain the latest developments."
+              >
+                <div class="agent-icon green">
+                  <i data-lucide="globe"></i>
+                </div>
+
+                <h3>Research Assistant</h3>
+
+                <p>Explore topics and discover useful information.</p>
+
+                <span class="card-arrow">
+                  <i data-lucide="arrow-up-right"></i>
+                </span>
+              </div>
+
+              <div
+                class="agent-card"
+                data-prompt="Help me analyze a document and explain its important contents."
+              >
+                <div class="agent-icon orange">
+                  <i data-lucide="file-search"></i>
+                </div>
+
+                <h3>Document Assistant</h3>
+
+                <p>Understand documents, PDFs and reports.</p>
+
+                <span class="card-arrow">
+                  <i data-lucide="arrow-up-right"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="suggestion-heading">
+              <span>TRY ASKING</span>
+            </div>
+
+            <div class="suggestions">
+              <button
+                class="suggestion"
+                data-prompt="Explain quantum physics in simple language."
+              >
+                Explain quantum physics
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+
+              <button
+                class="suggestion"
+                data-prompt="Teach me Python programming from beginner to advanced."
+              >
+                Learn Python programming
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+
+              <button
+                class="suggestion"
+                data-prompt="Solve a quadratic equation and explain every step."
+              >
+                Solve a mathematics problem
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages-container" id="messagesContainer"></div>
+        </section>
+
+        <footer class="chat-footer">
+          <div class="input-wrapper">
+            <div class="attachment-preview" id="attachmentPreview"></div>
+
+            <textarea
+              id="messageInput"
+              placeholder="Ask OmniAI anything..."
+              rows="1"
+            ></textarea>
+
+            <div class="input-toolbar">
+              <div class="toolbar-left">
+                <button class="toolbar-button" id="uploadButton">
+                  <i data-lucide="paperclip"></i>
+
+                  <span>Attach</span>
+                </button>
+
+                <input
+                  type="file"
+                  id="fileInput"
+                  hidden
+                  accept=".pdf,.docx,.txt,.csv"
+                />
+
+                <div class="agent-dropdown">
+                  <button class="toolbar-button" id="agentButton">
+                    <i data-lucide="bot"></i>
+
+                    <span id="selectedAgent">Auto Agent</span>
+
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+
+                  <div class="dropdown-menu" id="agentDropdown">
+                    <button data-agent="Auto Agent">
+                      <i data-lucide="sparkles"></i>
+                      Auto Agent
+                    </button>
+
+                    <button data-agent="Study Agent">
+                      <i data-lucide="graduation-cap"></i>
+                      Study Agent
+                    </button>
+
+                    <button data-agent="Coding Agent">
+                      <i data-lucide="code"></i>
+                      Coding Agent
+                    </button>
+
+                    <button data-agent="Research Agent">
+                      <i data-lucide="globe"></i>
+                      Research Agent
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toolbar-right">
+                <span class="input-hint">Enter to send</span>
+
+                <button class="send-button" id="sendButton">
+                  <i data-lucide="arrow-up"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="disclaimer">
+            OmniAI can make mistakes. Verify important information.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
